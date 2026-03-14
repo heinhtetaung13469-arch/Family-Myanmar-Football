@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Myanmar Football | Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Dark Mode Variables */
+            --bg-main: radial-gradient(circle at top right, #1e293b, #0f172a);
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-bright: #f8fafc;
+            --text-dim: #94a3b8;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+        }
+
+        /* Light Mode Variables */
+        [data-theme="light"] {
+            --bg-main: radial-gradient(circle at top right, #f1f5f9, #cbd5e1);
+            --bg-card: rgba(0, 0, 0, 0.05);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --text-bright: #1e293b;
+            --text-dim: #475569;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg-main);
+            color: var(--text-bright);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background 0.3s ease;
+        }
+
+        header {
+            background: linear-gradient(to bottom, rgba(139, 92, 246, 0.2), transparent);
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text-bright);
+            padding: 8px 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #a78bfa, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Search Bar Styling */
+        .search-container {
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            color: var(--text-bright);
+            backdrop-filter: blur(10px);
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        .search-bar:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Tabs Styling */
+        .tab-container {
+            display: flex;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            margin: -20px 15px 0 15px;
+            padding: 8px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            position: sticky;
+            top: 15px;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 5px;
+            border: none;
+            background: none;
+            font-weight: 600;
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: 0.4s;
+            font-size: 11px;
+            border-radius: 15px;
+            text-transform: uppercase;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            color: white;
+        }
+
+        /* Content Area */
+        .content-container {
+            max-width: 550px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content.active { display: block; }
+
+        .player-row {
+            background: var(--bg-card);
+            padding: 15px 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--glass-border);
+            transition: 0.3s;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .player-row:hover {
+            border-color: var(--accent-cyan);
+            transform: translateX(5px);
+        }
+
+        .player-number-circle {
+            background: var(--accent-purple);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .info-card h3 { margin: 0 0 15px 0; color: var(--accent-cyan); border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
+        .info-card p { margin: 12px 0; display: flex; justify-content: space-between; }
+        .info-card b { color: var(--accent-purple); }
+
+        .tg-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #0088cc, #00a8ff);
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        footer { text-align: center; padding: 40px 20px; color: var(--text-dim); font-size: 11px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <button class="theme-toggle" onclick="toggleTheme()">🌓 Mode</button>
+    <img src="https://i.ibb.co/nNgdr015/IMG-20260314-182842-864.jpg" alt="Family Myanmar Logo" class="logo-img">
+    <h1>FAMILY MYANMAR</h1>
+</header>
+
+<div class="tab-container">
+    <button class="tab-btn active" onclick="openTab(event,'players')">Players</button>
+    <button class="tab-btn" onclick="openTab(event,'match')">Fixtures</button>
+    <button class="tab-btn" onclick="openTab(event,'results')">Results</button>
+    <button class="tab-btn" onclick="openTab(event,'team')">Team</button>
+</div>
+
+<div class="content-container">
+    <div id="players" class="tab-content active">
+        <div id="player-info-display"></div>
+        
+        <div class="search-container">
+            <input type="text" id="playerSearch" class="search-bar" placeholder="ကစားသမားအမည်ဖြင့် ရှာဖွေရန်..." onkeyup="filterPlayers()">
+        </div>
+
+        <div id="players-list">
+            <p style="text-align:center; opacity:0.5;">Loading players...</p>
+        </div>
+    </div>
+
+    <div id="match" class="tab-content">
+        <div id="match-list"></div>
+    </div>
+
+    <div id="results" class="tab-content">
+        <div id="results-list"></div>
+    </div>
+
+    <div id="team" class="tab-content">
+        <div id="team-list"></div>
+    </div>
+</div>
+
+<footer>
+    © 2024 FAMILY MYANMAR FOOTBALL CLUB
+</footer>
+
+<script>
+// --- Theme Toggle ---
+function toggleTheme() {
+    const body = document.body;
+    const currentTheme = body.getAttribute('data-theme');
+    if (currentTheme === 'light') {
+        body.removeAttribute('data-theme');
+    } else {
+        body.setAttribute('data-theme', 'light');
+    }
+}
+
+// --- Tab System ---
+function openTab(evt, tabName){
+    const tabcontent = document.getElementsByClassName("tab-content");
+    for(let i=0; i<tabcontent.length; i++) tabcontent[i].classList.remove("active");
+    const tablinks = document.getElementsByClassName("tab-btn");
+    for(let i=0; i<tablinks.length; i++) tablinks[i].classList.remove("active");
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+}
+
+let playersData = [];
+const playersURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRKL6gP0Bs2R7usoBbWpgn9qnAlFeUTzW8pWVP8jxEXsbWJU4YrVJjGoIekrvmVjn_N0PVt_Y3mI5Rr/pub?output=csv";
+
+// --- Fetch Players ---
+fetch(playersURL).then(res => res.text()).then(data => {
+    const rows = data.split("\n");
+    let listHtml = "";
+    for(let i=1; i<rows.length; i++){
+        if(!rows[i].trim()) continue;
+        const cols = rows[i].split(",");
+        playersData.push(cols);
+        listHtml += `
+        <div class="player-row" onclick="showPlayer(${i-1})">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <div class="player-number-circle">${cols[2] || '-'}</div>
+                <span class="player-name" style="font-weight:500;">${cols[0]}</span>
+            </div>
+            <span style="font-size:11px; color:var(--accent-cyan); opacity:0.8;">${cols[1]} ❯</span>
+        </div>`;
+    }
+    document.getElementById("players-list").innerHTML = listHtml;
+});
+
+// --- Search Filter ---
+function filterPlayers() {
+    const input = document.getElementById('playerSearch').value.toLowerCase();
+    const rows = document.getElementsByClassName('player-row');
+    
+    for (let i = 0; i < rows.length; i++) {
+        const name = rows[i].querySelector('.player-name').innerText.toLowerCase();
+        if (name.includes(input)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+
+function showPlayer(index){
+    const cols = playersData[index];
+    let tgInput = cols[4]?.trim() || "";
+    let tgLink = tgInput.startsWith('http') ? tgInput : "https://t.me/" + tgInput.replace('@', '');
+
+    const html = `
+    <div class="info-card" style="border-left: 5px solid var(--accent-cyan); animation: fadeIn 0.4s ease;">
+        <h3>${cols[0]}</h3>
+        <p><b>Position</b> <span>${cols[1]}</span></p>
+        <p><b>Squad No.</b> <span>${cols[2]}</span></p>
+        <p><b>Phone</b> <span>${cols[3]}</span></p>
+        ${tgInput ? `<a class="tg-btn" href="${tgLink}" target="_blank">SEND TELEGRAM MESSAGE</a>` : ''}
+        <div style="text-align:center; margin-top:15px;">
+            <button onclick="document.getElementById('player-info-display').innerHTML=''" style="background:none; border:1px solid var(--glass-border); color:var(--text-dim); padding:5px 15px; border-radius:10px; font-size:12px; cursor:pointer;">Close Box</button>
+        </div>
+    </div>`;
+    document.getElementById("player-info-display").innerHTML = html;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// --- Match Fixtures & Results (Same as before) ---
+const matchURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRKL6gP0Bs2R7usoBbWpgn9qnAlFeUTzW8pWVP8jxEXsbWJU4YrVJjGoIekrvmVjn_N0PVt_Y3mI5Rr/pub?gid=1173625738&single=true&output=csv";
+fetch(matchURL).then(res=>res.text()).then(data=>{
+    const rows = data.split("\n");
+    let html="<h2>📅 Upcoming Matches</h2>";
+    for(let i=1; i<rows.length; i++){
+        if(!rows[i].trim()) continue;
+        const cols = rows[i].split(",");
+        html += `<div class="info-card">
+            <h3>${cols[0]} vs ${cols[1]}</h3>
+            <p>📅 ${cols[2]} | ⏰ ${cols[3]}</p>
+            <p>📍 ${cols[4]}</p>
+        </div>`;
+    }
+    document.getElementById("match-list").innerHTML = html;
+});
+
+const resultsURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRKL6gP0Bs2R7usoBbWpgn9qnAlFeUTzW8pWVP8jxEXsbWJU4YrVJjGoIekrvmVjn_N0PVt_Y3mI5Rr/pub?gid=1921811410&single=true&output=csv";
+fetch(resultsURL).then(res=>res.text()).then(data=>{
+    const rows = data.split("\n");
+    let html="<h2>🏆 Recent Results</h2>";
+    for(let i=1; i<rows.length; i++){
+        if(!rows[i].trim()) continue;
+        const cols = rows[i].split(",");
+        html += `<div class="info-card">
+            <h3 style="color:var(--accent-purple)">Match Result</h3>
+            <p><b>Teams</b> <span>${cols[0]} vs ${cols[1]}</span></p>
+            <p><b>Score</b> <span style="color:var(--accent-cyan); font-weight:bold;">${cols[3]}</span></p>
+            <p><b>Date</b> <span>${cols[2]}</span></p>
+        </div>`;
+    }
+    document.getElementById("results-list").innerHTML = html;
+});
+
+const teamURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRKL6gP0Bs2R7usoBbWpgn9qnAlFeUTzW8pWVP8jxEXsbWJU4YrVJjGoIekrvmVjn_N0PVt_Y3mI5Rr/pub?gid=810766927&single=true&output=csv";
+fetch(teamURL).then(res=>res.text()).then(data=>{
+    const rows = data.split("\n");
+    let html="<h2>ℹ️ Club Information</h2>";
+    const iconMap = { "Founder": "🎩", "Established": "⏳", "Location": "🏟️", "Motto": "🔥" };
+    for(let i=1; i<rows.length; i++){
+        if(!rows[i].trim()) continue;
+        const cols = rows[i].split(",");
+        const icon = iconMap[cols[0]] || '✨';
+        html += `<div class="info-card">
+            <h3>${icon} ${cols[0]}</h3>
+            <p>${cols[1]}</p>
+        </div>`;
+    }
+    document.getElementById("team-list").innerHTML = html;
+});
+</script>
+
+</body>
+</html>
